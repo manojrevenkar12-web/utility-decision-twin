@@ -1,0 +1,45 @@
+# Platform settings. Read by udt.core and udt.lab. Change a setting here, never per design.
+integration:
+  duplicate_length_tolerance: 0.025   # same endpoints and lengths within 2.5% -> one pipe
+  imperial_max_value: 30              # a blank-unit diameter below this is inches
+  logger_match_m: 20                  # NODE_x_y site refs snap to the nearest junction within this distance
+  meter_watermark: 0.95               # a reading date is complete once this share of meter points has reported
+  wo_length_tolerance: 0.12           # free-text work orders: street and approximate length must agree
+
+materials:                            # canonical codes; Hazen-Williams C the twin assumes before calibration
+  CI: {aliases: ["ci", "cast iron", "cast_iron", "c.i."], c_new: 120, c_loss_per_year: 0.5}
+  AC: {aliases: ["ac", "asbestos cement", "asbestos"], c_new: 120, c_loss_per_year: 0.1}
+  DI: {aliases: ["di", "ductile iron", "ductile"], c_new: 130, c_loss_per_year: 0.1}
+  PE: {aliases: ["pe", "hppe", "polyethylene", "mdpe"], c_new: 140, c_loss_per_year: 0.0}
+
+demand:
+  litres_per_property_day: 350        # planning assumption when no meter data
+  night_allowance_l_per_property_h: 1.7   # status-quo night use allowance
+  background_l_per_km_h: 25           # unavoidable background leakage at 50 m pressure
+
+detection:
+  trend_ratio: 1.25                   # status quo: night flow above 1.25x its 28-day minimum ...
+  trend_floor_ls: 0.3                 # ... and at least this much above it
+  excess_ls: 0.45                     # component method: night flow minus metered use minus background
+  confirm_nights: 2                   # of the last 3
+
+localisation:
+  logger_sigma_m: 0.25               # sensor noise plus what calibration cannot explain
+  calibration_days: 5
+  prior_weight: 1.0                   # how much the pipe risk model counts against the hydraulic evidence
+
+crews:                              # leak detection technicians; repairs go to separate gangs
+  hours: 7.5
+  repairs_per_gang_day: 2
+  travel_h: 0.5                       # per job
+  survey_km_per_h: 0.5           # acoustic survey with ground microphones and listening sticks, about 3.5 km a day
+  find_probability: 0.85              # acoustic survey of a pipe that has a leak
+  repair_h: 4
+  burst_repair_h: 6
+  chunk_km: 2.0
+  value_horizon_days: 14              # how long a leak would otherwise run, for valuing a survey
+
+economics:
+  water_gbp_per_ml: 1200
+  crew_gbp_per_h: 85
+  interruption_gbp_per_customer_h: 30

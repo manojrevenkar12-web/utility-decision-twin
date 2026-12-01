@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: udt-ui
+  labels: {{- include "udt.labels" . | nindent 4 }}
+    app: udt-ui
+spec:
+  replicas: {{ .Values.ui.replicas }}
+  selector: {matchLabels: {app: udt-ui}}
+  template:
+    metadata:
+      labels: {{- include "udt.labels" . | nindent 8 }}
+        app: udt-ui
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: ui
+          image: "{{ .Values.registry }}/{{ .Values.ui.image }}"
+          ports: [{containerPort: 8080}]
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+          resources: {{- toYaml .Values.ui.resources | nindent 12 }}
+          {{- include "udt.secctx" . | nindent 10 }}
+      volumes: [{name: tmp, emptyDir: {}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: udt-ui}
+spec:
+  selector: {app: udt-ui}
+  ports: [{port: 8080, targetPort: 8080}]

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "utility-decision-twin"
+version = "0.1.0"
+description = "Decision intelligence for a water utility: integration, ontology, hydraulic twin, leak localisation, crew dispatch, grounded operator agent."
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "scikit-learn>=1.4", "networkx>=3.2", "pyyaml>=6", "pandas>=2.1", "rdflib>=7", "fastapi>=0.110", "httpx>=0.27", "uvicorn>=0.29"]
+
+[project.scripts]
+udt = "udt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 180
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

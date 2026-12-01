@@ -1,0 +1,74 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e . pytest ruff
+      - run: ruff check src tests
+      - run: pytest -q
+      - name: the engine API starts from the snapshot alone
+        run: |
+          udt serve & sleep 4
+          curl -sf localhost:8700/health | grep -q '"ok":true'
+          curl -sf -X POST localhost:8700/ask -H 'content-type: application/json' -d '{"question":"What is the crew plan today?"}' | grep -q '"tool":"plan"'
+      - name: air-gap bundle verifies
+        run: pip install build && udt bundle && sh dist/airgap/verify.sh
+  heldout-lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: standard library only
+        run: python src/udt/lab/lock.py
+  operator-api:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: services/operator-api}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm, cache-dependency-path: services/operator-api/package-lock.json}
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+  ui:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: ui}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm, cache-dependency-path: ui/package-lock.json}
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: helm lint deploy/helm/udt
+      - name: rendered chart denies egress
+        run: |
+          helm template udt deploy/helm/udt > /tmp/rendered.yaml
+          grep -q "kind: NetworkPolicy" /tmp/rendered.yaml
+          grep -q "readOnlyRootFilesystem: true" /tmp/rendered.yaml
+          helm template udt deploy/helm/udt --set llm.cidr=10.20.0.0/24 | grep -q "10.20.0.0/24"
+      - run: terraform -chdir=deploy/terraform fmt -check
+      - run: terraform -chdir=deploy/terraform init -backend=false && terraform -chdir=deploy/terraform validate
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f deploy/docker/engine.Dockerfile -t udt-engine:ci .
+      - run: docker build -f deploy/docker/operator-api.Dockerfile -t udt-operator-api:ci .
+      - name: engine container runs with no network
+        run: |
+          docker run -d --name eng --network none udt-engine:ci
+          sleep 5
+          docker exec eng python -c "import urllib.request,json;print(json.load(urllib.request.urlopen('http://127.0.0.1:8700/health')))"

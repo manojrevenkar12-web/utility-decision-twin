@@ -1,0 +1,403 @@
+{
+ "designs": {
+  "A1": {
+   "bursts": 1,
+   "cost_gbp_k": 979,
+   "crew_h": 8756,
+   "dry_survey_share": 0.884,
+   "found_by": {
+    "burst": 3,
+    "report": 5,
+    "survey": 216
+   },
+   "interruption_customer_h": 0,
+   "label": "TWIN built from the raw exports (no integration)",
+   "leaks": 257,
+   "mean_running_days": 7.9,
+   "preexisting": 65,
+   "preexisting_repaired": 65,
+   "repaired": 224,
+   "saving_ci95": [
+    40.4,
+    66.0
+   ],
+   "saving_vs_status_quo_pct": 55.7,
+   "step_tests": 236,
+   "water_ml": 171.7,
+   "wins_vs_status_quo": 10
+  },
+  "A2": {
+   "bursts": 2,
+   "cost_gbp_k": 867,
+   "crew_h": 7951,
+   "dry_survey_share": 0.881,
+   "found_by": {
+    "burst": 2,
+    "report": 5,
+    "survey": 217
+   },
+   "interruption_customer_h": 0,
+   "label": "TWIN without step tests",
+   "leaks": 257,
+   "mean_running_days": 7.6,
+   "preexisting": 65,
+   "preexisting_repaired": 65,
+   "repaired": 224,
+   "saving_ci95": [
+    48.1,
+    68.7
+   ],
+   "saving_vs_status_quo_pct": 58.8,
+   "step_tests": 0,
+   "water_ml": 159.6,
+   "wins_vs_status_quo": 10
+  },
+  "A3": {
+   "bursts": 1,
+   "cost_gbp_k": 969,
+   "crew_h": 8712,
+   "dry_survey_share": 0.885,
+   "found_by": {
+    "burst": 2,
+    "report": 4,
+    "survey": 214
+   },
+   "interruption_customer_h": 0,
+   "label": "TWIN with a greedy plan instead of the MILP",
+   "leaks": 257,
+   "mean_running_days": 7.7,
+   "preexisting": 65,
+   "preexisting_repaired": 65,
+   "repaired": 220,
+   "saving_ci95": [
+    46.1,
+    66.6
+   ],
+   "saving_vs_status_quo_pct": 57.6,
+   "step_tests": 260,
+   "water_ml": 164.2,
+   "wins_vs_status_quo": 10
+  },
+  "A4": {
+   "bursts": 1,
+   "cost_gbp_k": 991,
+   "crew_h": 9004,
+   "dry_survey_share": 0.898,
+   "found_by": {
+    "burst": 2,
+    "report": 13,
+    "survey": 193
+   },
+   "interruption_customer_h": 0,
+   "label": "TWIN without smart meters (fixed night allowance)",
+   "leaks": 257,
+   "mean_running_days": 8.7,
+   "preexisting": 65,
+   "preexisting_repaired": 65,
+   "repaired": 208,
+   "saving_ci95": [
+    42.8,
+    69.4
+   ],
+   "saving_vs_status_quo_pct": 58.0,
+   "step_tests": 252,
+   "water_ml": 162.8,
+   "wins_vs_status_quo": 10
+  },
+  "A5": {
+   "bursts": 2,
+   "cost_gbp_k": 999,
+   "crew_h": 8847,
+   "dry_survey_share": 0.879,
+   "found_by": {
+    "burst": 2,
+    "report": 6,
+    "survey": 216
+   },
+   "interruption_customer_h": 0,
+   "label": "TWIN plus pressure-logger localisation on the calibrated twin",
+   "leaks": 257,
+   "mean_running_days": 8.2,
+   "preexisting": 65,
+   "preexisting_repaired": 64,
+   "repaired": 224,
+   "saving_ci95": [
+    38.8,
+    66.7
+   ],
+   "saving_vs_status_quo_pct": 54.1,
+   "step_tests": 277,
+   "water_ml": 177.7,
+   "wins_vs_status_quo": 10
+  },
+  "ANALYTICS": {
+   "bursts": 1,
+   "cost_gbp_k": 865,
+   "crew_h": 7887,
+   "dry_survey_share": 0.883,
+   "found_by": {
+    "burst": 2,
+    "report": 6,
+    "survey": 213
+   },
+   "interruption_customer_h": 0,
+   "label": "Analytics add-on: meter-based alarm, risk-ranked survey, greedy plan",
+   "leaks": 257,
+   "mean_running_days": 7.7,
+   "preexisting": 65,
+   "preexisting_repaired": 65,
+   "repaired": 221,
+   "saving_ci95": [
+    47.5,
+    68.1
+   ],
+   "saving_vs_status_quo_pct": 58.1,
+   "step_tests": 0,
+   "water_ml": 162.3,
+   "wins_vs_status_quo": 10
+  },
+  "ORACLE": {
+   "bursts": 0,
+   "cost_gbp_k": 22,
+   "crew_h": 0,
+   "dry_survey_share": 0.0,
+   "found_by": {
+    "oracle": 257
+   },
+   "interruption_customer_h": 0,
+   "label": "Oracle: knows every running leak and where it is",
+   "leaks": 257,
+   "mean_running_days": 0.1,
+   "preexisting": 65,
+   "preexisting_repaired": 65,
+   "repaired": 257,
+   "saving_ci95": [
+    94.1,
+    96.2
+   ],
+   "saving_vs_status_quo_pct": 95.2,
+   "step_tests": 0,
+   "water_ml": 18.5,
+   "wins_vs_status_quo": 10
+  },
+  "STATUS_QUO": {
+   "bursts": 2,
+   "cost_gbp_k": 795,
+   "crew_h": 2394,
+   "dry_survey_share": 0.696,
+   "found_by": {
+    "burst": 3,
+    "report": 16,
+    "survey": 168
+   },
+   "interruption_customer_h": 4212,
+   "label": "Today: night-flow trend alarm, oldest-pipe-first survey, first-in first-out",
+   "leaks": 257,
+   "mean_running_days": 15.9,
+   "preexisting": 65,
+   "preexisting_repaired": 54,
+   "repaired": 187,
+   "saving_ci95": [
+    0.0,
+    0.0
+   ],
+   "saving_vs_status_quo_pct": 0.0,
+   "step_tests": 0,
+   "water_ml": 387.6,
+   "wins_vs_status_quo": 0
+  },
+  "TWIN": {
+   "bursts": 2,
+   "cost_gbp_k": 973,
+   "crew_h": 8778,
+   "dry_survey_share": 0.885,
+   "found_by": {
+    "burst": 3,
+    "report": 4,
+    "survey": 216
+   },
+   "interruption_customer_h": 0,
+   "label": "This repo: integrated ontology, meter-based alarm, twin-planned night step tests, risk-ranked survey, MILP plan",
+   "leaks": 257,
+   "mean_running_days": 7.6,
+   "preexisting": 65,
+   "preexisting_repaired": 65,
+   "repaired": 223,
+   "saving_ci95": [
+    47.4,
+    66.7
+   ],
+   "saving_vs_status_quo_pct": 58.1,
+   "step_tests": 265,
+   "water_ml": 162.3,
+   "wins_vs_status_quo": 10
+  }
+ },
+ "integration": {
+  "duplicates_correct": 277.0,
+  "duplicates_found": 277.0,
+  "duplicates_true": 277.0,
+  "flow_units_fixed": true,
+  "imperial_pipes": 774.0,
+  "loggers": 360.0,
+  "loggers_matched": 360.0,
+  "loggers_matched_raw": 0.0,
+  "pressure_units_fixed": true,
+  "work_orders": 7122.0,
+  "work_orders_attached": 7026.0,
+  "work_orders_attached_raw": 5215.0
+ },
+ "network": {
+  "detection_crews": [
+   2
+  ],
+  "dmas": 80,
+  "km": 1325.6,
+  "pipes": 6236,
+  "properties": 264045
+ },
+ "per_utility": [
+  {
+   "A1": 13.72,
+   "A2": 15.32,
+   "A3": 16.17,
+   "A4": 15.66,
+   "A5": 10.47,
+   "ANALYTICS": 17.76,
+   "ORACLE": 1.85,
+   "STATUS_QUO": 36.83,
+   "TWIN": 16.78,
+   "seed": 21
+  },
+  {
+   "A1": 12.71,
+   "A2": 13.6,
+   "A3": 13.3,
+   "A4": 13.47,
+   "A5": 13.17,
+   "ANALYTICS": 14.93,
+   "ORACLE": 1.65,
+   "STATUS_QUO": 29.92,
+   "TWIN": 13.03,
+   "seed": 22
+  },
+  {
+   "A1": 12.95,
+   "A2": 16.38,
+   "A3": 12.58,
+   "A4": 14.82,
+   "A5": 19.11,
+   "ANALYTICS": 16.68,
+   "ORACLE": 1.7,
+   "STATUS_QUO": 43.81,
+   "TWIN": 13.85,
+   "seed": 23
+  },
+  {
+   "A1": 25.62,
+   "A2": 12.76,
+   "A3": 21.45,
+   "A4": 20.28,
+   "A5": 24.2,
+   "ANALYTICS": 17.09,
+   "ORACLE": 1.81,
+   "STATUS_QUO": 27.73,
+   "TWIN": 20.51,
+   "seed": 24
+  },
+  {
+   "A1": 20.79,
+   "A2": 15.89,
+   "A3": 19.58,
+   "A4": 25.05,
+   "A5": 23.12,
+   "ANALYTICS": 18.24,
+   "ORACLE": 2.05,
+   "STATUS_QUO": 26.17,
+   "TWIN": 16.75,
+   "seed": 25
+  },
+  {
+   "A1": 10.32,
+   "A2": 7.71,
+   "A3": 6.34,
+   "A4": 9.0,
+   "A5": 8.49,
+   "ANALYTICS": 7.81,
+   "ORACLE": 1.1,
+   "STATUS_QUO": 32.15,
+   "TWIN": 6.42,
+   "seed": 26
+  },
+  {
+   "A1": 29.03,
+   "A2": 28.1,
+   "A3": 22.02,
+   "A4": 24.1,
+   "A5": 30.0,
+   "ANALYTICS": 22.65,
+   "ORACLE": 2.98,
+   "STATUS_QUO": 38.9,
+   "TWIN": 24.82,
+   "seed": 27
+  },
+  {
+   "A1": 14.44,
+   "A2": 19.24,
+   "A3": 16.07,
+   "A4": 12.22,
+   "A5": 8.76,
+   "ANALYTICS": 17.86,
+   "ORACLE": 1.36,
+   "STATUS_QUO": 48.42,
+   "TWIN": 15.93,
+   "seed": 28
+  },
+  {
+   "A1": 12.43,
+   "A2": 19.4,
+   "A3": 19.3,
+   "A4": 17.16,
+   "A5": 20.8,
+   "ANALYTICS": 18.43,
+   "ORACLE": 1.92,
+   "STATUS_QUO": 40.09,
+   "TWIN": 17.08,
+   "seed": 29
+  },
+  {
+   "A1": 19.69,
+   "A2": 11.22,
+   "A3": 17.4,
+   "A4": 11.0,
+   "A5": 19.61,
+   "ANALYTICS": 10.83,
+   "ORACLE": 2.05,
+   "STATUS_QUO": 63.6,
+   "TWIN": 17.11,
+   "seed": 30
+  }
+ ],
+ "seeds": [
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30
+ ],
+ "split": "heldout",
+ "twin_vs_analytics": {
+  "ci95": [
+   -11.7,
+   9.4
+  ],
+  "saving_pct": 0.0,
+  "wins": 7
+ },
+ "utilities": 10
+}

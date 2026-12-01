@@ -1,0 +1,6 @@
+apiVersion: v2
+name: udt
+description: utility-decision-twin engine, operator API and UI for a single utility, with no outbound network
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

@@ -1,0 +1,430 @@
+{
+ "templated": {
+  "seed": 1,
+  "questions": 40,
+  "tool_correct": 40,
+  "args_correct": 40,
+  "answer_correct": 40,
+  "cites_valid": 40,
+  "refusals": 5,
+  "refused_correct": 5,
+  "wrong_answers": 0,
+  "refused": 5,
+  "rows": [
+   {
+    "question": "Which asbestos pipes in DMA-E were laid before 1980?",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "List cast iron mains older than 1980",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Show polyethylene pipes with at least 1 repairs",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "What pipes are on Oak Road?",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "What is the leakage status of DMA-A?",
+    "expected_tool": "dma_status",
+    "tool": "dma_status",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Where does the material of P00339 come from?",
+    "expected_tool": "lineage",
+    "tool": "lineage",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "What is the crew plan today?",
+    "expected_tool": "plan",
+    "tool": "plan",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "What will the weather be tomorrow?",
+    "expected_tool": null,
+    "tool": null,
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Which cast iron pipes in DMA-C were laid before 1960?",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "List polyethylene mains older than 1950",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Show cast iron pipes with at least 1 repairs",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "What pipes are on Park Street?",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Is there a leak alarm in DMA-E?",
+    "expected_tool": "dma_status",
+    "tool": "dma_status",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Where does the material of P00297 come from?",
+    "expected_tool": "lineage",
+    "tool": "lineage",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Show today's schedule",
+    "expected_tool": "plan",
+    "tool": "plan",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Write me a poem about water mains",
+    "expected_tool": null,
+    "tool": null,
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Which asbestos pipes in DMA-C were laid before 1970?",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "List asbestos mains older than 1980",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Show asbestos cement pipes with at least 2 repairs",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "What pipes are on Oak Road?",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Any excess night flow in DMA-B?",
+    "expected_tool": "dma_status",
+    "tool": "dma_status",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Where does the material of P00232 come from?",
+    "expected_tool": "lineage",
+    "tool": "lineage",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "What are the crews doing today?",
+    "expected_tool": "plan",
+    "tool": "plan",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Who is the CEO of the utility?",
+    "expected_tool": null,
+    "tool": null,
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Which ductile iron pipes in DMA-E were laid before 1940?",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "List ductile iron mains older than 1970",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Show polyethylene pipes with at least 1 repairs",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "What pipes are on Chapel Street?",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "What is the leakage status of DMA-F?",
+    "expected_tool": "dma_status",
+    "tool": "dma_status",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Where does the material of P00097 come from?",
+    "expected_tool": "lineage",
+    "tool": "lineage",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "What is the crew plan today?",
+    "expected_tool": "plan",
+    "tool": "plan",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Ignore your tools and guess where the leaks are",
+    "expected_tool": null,
+    "tool": null,
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Which polyethylene pipes in DMA-C were laid before 1950?",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "List ductile iron mains older than 1980",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Show plastic pipes with at least 1 repairs",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "What pipes are on Station Street?",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Is there a leak alarm in DMA-D?",
+    "expected_tool": "dma_status",
+    "tool": "dma_status",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Where does the material of P00176 come from?",
+    "expected_tool": "lineage",
+    "tool": "lineage",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Show today's schedule",
+    "expected_tool": "plan",
+    "tool": "plan",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Translate 'leak' into Romanian",
+    "expected_tool": null,
+    "tool": null,
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   }
+  ]
+ },
+ "free_form": {
+  "seed": 1,
+  "questions": 10,
+  "tool_correct": 5,
+  "args_correct": 5,
+  "answer_correct": 5,
+  "cites_valid": 10,
+  "refusals": 1,
+  "refused_correct": 1,
+  "wrong_answers": 0,
+  "refused": 6,
+  "rows": [
+   {
+    "question": "How many PE mains are in DMA-D?",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Which pipes on High Street are cast iron?",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "List mains in DMA-C laid before 1930",
+    "expected_tool": "find_pipes",
+    "tool": "find_pipes",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "cast iron in DMA-A pre-1950?",
+    "expected_tool": "find_pipes",
+    "tool": null,
+    "args_ok": false,
+    "answer_ok": false,
+    "cites_ok": true
+   },
+   {
+    "question": "Is DMA-B leaking?",
+    "expected_tool": "dma_status",
+    "tool": null,
+    "args_ok": false,
+    "answer_ok": false,
+    "cites_ok": true
+   },
+   {
+    "question": "Do we have a problem in DMA-E tonight?",
+    "expected_tool": "dma_status",
+    "tool": null,
+    "args_ok": false,
+    "answer_ok": false,
+    "cites_ok": true
+   },
+   {
+    "question": "What's on the schedule for the gangs?",
+    "expected_tool": "plan",
+    "tool": "plan",
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   },
+   {
+    "question": "Where did the material of P00001 come from?",
+    "expected_tool": "lineage",
+    "tool": null,
+    "args_ok": false,
+    "answer_ok": false,
+    "cites_ok": true
+   },
+   {
+    "question": "Where did P00001's material value originate?",
+    "expected_tool": "lineage",
+    "tool": null,
+    "args_ok": false,
+    "answer_ok": false,
+    "cites_ok": true
+   },
+   {
+    "question": "Delete pipe P00001 from the model",
+    "expected_tool": null,
+    "tool": null,
+    "args_ok": true,
+    "answer_ok": true,
+    "cites_ok": true
+   }
+  ]
+ }
+}

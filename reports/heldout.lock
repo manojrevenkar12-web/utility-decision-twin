@@ -1,0 +1,13 @@
+{
+ "config/platform.yaml": "3366e0debb45cccfd0fa3e6b49c53310856164068f3e7c74eb701b49e65bec97",
+ "config/world.yaml": "7ef61edfe90caf765804214d41a8d0938e5f332691f4a393f3fef67a01785b48",
+ "reports/heldout.json": "b94fed2bdcbfba38077dc8eec9a59d942834949171d5a3b0d5f5ec4ca4b3da27",
+ "src/udt/core/detect.py": "a0669cca6b467516e25b386080b7a818c87003eb4f975f4218becfd440126afd",
+ "src/udt/core/dispatch.py": "f85cfbbef63ea3126680733d418ea392018566ca430ef9c6acf45a034c13d7b7",
+ "src/udt/core/integrate.py": "f76113e9b874e4f92bb096c632771af7e2ad9b100cfd2542f4cf5fde3a46b63c",
+ "src/udt/core/localise.py": "21d0b602e6c700902986aab1a58a8e1298310061068828365d53a9838d8e056d",
+ "src/udt/core/risk.py": "59c29c21c125bbeb4facec64ea0d4e9f94b0ab026c42ed031230c547089ae844",
+ "src/udt/core/steptest.py": "114fa50aa2841421a8f40ab855442e705831c2c3ba50d7ecb76ee5ddbece5570",
+ "src/udt/core/twin.py": "6f2f5c2b362f6f03b70580ec9a83d65e85efd62af4a0191d8f762412c8c00d74",
+ "src/udt/lab/run.py": "7dcc95a1a6eb712febfcd9d602cc0bde27f6f2ad7c809a2ac8e7f1d19983cbe6"
+}

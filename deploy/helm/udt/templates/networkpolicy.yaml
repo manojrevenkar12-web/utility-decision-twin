@@ -1,0 +1,20 @@
+{{- if .Values.network.denyEgress }}
+# Nothing in the namespace talks to the internet. Pods reach each other, DNS, and (if set) the site's own model endpoint.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: udt-default-deny}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app.kubernetes.io/part-of: udt}}
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: {{ .Values.network.ingressFromNamespace }}}}
+  egress:
+    - to: [{podSelector: {matchLabels: {app.kubernetes.io/part-of: udt}}}]
+    - to: [{namespaceSelector: {}, podSelector: {matchLabels: {k8s-app: kube-dns}}}]
+      ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+    {{- if .Values.llm.cidr }}
+    - to: [{ipBlock: {cidr: {{ .Values.llm.cidr | quote }}}}]
+    {{- end }}
+{{- end }}

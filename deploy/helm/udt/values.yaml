@@ -1,0 +1,25 @@
+# Images come from the site registry (mirrored from images.txt in the air-gap bundle).
+registry: registry.utility.internal/udt
+engine:
+  image: udt-engine:0.1.0
+  replicas: 2
+  resources: {requests: {cpu: 250m, memory: 512Mi}, limits: {cpu: "1", memory: 1Gi}}
+operatorApi:
+  image: udt-operator-api:0.1.0
+  replicas: 2
+  tokensSecret: udt-operator-tokens        # key UDT_TOKENS: {"<token>": {"user": "...", "role": "viewer|planner|admin"}}
+  auditStorage: 2Gi
+  resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: 500m, memory: 256Mi}}
+ui:
+  image: udt-ui:0.1.0
+  replicas: 1
+  resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {cpu: 200m, memory: 128Mi}}
+llm:
+  # Optional: an OpenAI-compatible model served inside the site network. Empty = deterministic router only.
+  baseUrl: ""
+  model: ""
+  # CIDR of that model endpoint; the only egress allowed besides DNS.
+  cidr: ""
+network:
+  denyEgress: true
+  ingressFromNamespace: utility-ops

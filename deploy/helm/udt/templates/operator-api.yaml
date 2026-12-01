@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: udt-operator-api
+  labels: {{- include "udt.labels" . | nindent 4 }}
+    app: udt-operator-api
+spec:
+  serviceName: udt-operator-api
+  replicas: {{ .Values.operatorApi.replicas }}
+  selector: {matchLabels: {app: udt-operator-api}}
+  template:
+    metadata:
+      labels: {{- include "udt.labels" . | nindent 8 }}
+        app: udt-operator-api
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: api
+          image: "{{ .Values.registry }}/{{ .Values.operatorApi.image }}"
+          ports: [{containerPort: 8080}]
+          env:
+            - {name: UDT_ENGINE_URL, value: "http://udt-engine:8700"}
+            - name: UDT_TOKENS
+              valueFrom: {secretKeyRef: {name: {{ .Values.operatorApi.tokensSecret }}, key: UDT_TOKENS}}
+          volumeMounts: [{name: audit, mountPath: /audit}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8080}}
+          resources: {{- toYaml .Values.operatorApi.resources | nindent 12 }}
+          {{- include "udt.secctx" . | nindent 10 }}
+  volumeClaimTemplates:
+    - metadata: {name: audit}
+      spec: {accessModes: [ReadWriteOnce], resources: {requests: {storage: {{ .Values.operatorApi.auditStorage }}}}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: udt-operator-api}
+spec:
+  selector: {app: udt-operator-api}
+  ports: [{port: 8080, targetPort: 8080}]

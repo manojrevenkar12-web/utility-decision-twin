@@ -1,0 +1,14 @@
+# The platform's semantic model of a water network. Integration produces instances; queries and the agent read them.
+namespace: https://example.org/udt#
+classes:
+  DMA: {attributes: {code: str, properties: int, metered_share: float}}
+  Junction: {attributes: {elevation_m: float, properties: int, metered_properties: int}, relations: {inDMA: DMA}}
+  Pipe:
+    attributes: {length_m: float, diameter_m: float, material: str, year: int, street: str, risk: float}
+    relations: {from: Junction, to: Junction, inDMA: DMA}
+    ranges: {length_m: [1, 5000], diameter_m: [0.04, 1.2], year: [1850, 2030]}
+  Logger: {attributes: {unit_factor: float}, relations: {observes: Junction}}
+  FlowMeter: {attributes: {tag: str, unit_factor: float}, relations: {measures: DMA}}
+  WorkOrder: {attributes: {day: float, weight: float}, relations: {on: Pipe}}
+  LeakHypothesis: {attributes: {day: int, flow_ls: float, probability: float, status: str}, relations: {inDMA: DMA, onPipe: Pipe}}
+  Job: {attributes: {kind: str, hours: float, value_m3: float, day: int}, relations: {targets: Pipe, inDMA: DMA}}
